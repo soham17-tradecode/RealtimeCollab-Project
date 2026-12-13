@@ -1,0 +1,387 @@
+/* =========================================
+   EXPLORER
+========================================= */
+
+.explorer {
+  height: 100%;
+
+  display: flex;
+
+  flex-direction: column;
+
+  background: #252526;
+
+  overflow: hidden;
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
+.explorer-title {
+  height: 50px;
+
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  padding: 0 14px;
+
+  border-bottom: 1px solid #333;
+
+  font-size: 13px;
+
+  font-weight: 700;
+
+  letter-spacing: 1px;
+
+  text-transform: uppercase;
+
+  color: #d4d4d4;
+
+  user-select: none;
+}
+
+.explorer-actions {
+  display: flex;
+
+  align-items: center;
+
+  gap: 6px;
+}
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+.new-file-btn,
+.refresh-btn {
+  width: 30px;
+
+  height: 30px;
+
+  border: none;
+
+  border-radius: 8px;
+
+  background: transparent;
+
+  color: #cccccc;
+
+  font-size: 18px;
+
+  cursor: pointer;
+
+  transition: 0.2s;
+}
+
+.new-file-btn:hover,
+.refresh-btn:hover {
+  background: #37373d;
+
+  color: white;
+}
+
+/* =========================================
+   FILE LIST
+========================================= */
+
+.explorer-files {
+  flex: 1;
+
+  overflow-y: auto;
+}
+
+.explorer-files::-webkit-scrollbar {
+  width: 8px;
+}
+
+.explorer-files::-webkit-scrollbar-thumb {
+  background: #444;
+
+  border-radius: 10px;
+}
+
+/* =========================================
+   FILE
+========================================= */
+
+.explorer-file {
+  display: flex;
+
+  align-items: center;
+
+  gap: 10px;
+
+  padding: 10px 14px;
+
+  cursor: pointer;
+
+  color: #d4d4d4;
+
+  transition: 0.2s;
+
+  user-select: none;
+}
+
+.explorer-file:hover {
+  background: #2d2d30;
+}
+
+.explorer-file.active {
+  background: #094771;
+
+  color: white;
+}
+
+.file-icon {
+  font-size: 18px;
+
+  flex-shrink: 0;
+}
+
+.file-name {
+  flex: 1;
+
+  overflow: hidden;
+
+  white-space: nowrap;
+
+  text-overflow: ellipsis;
+}
+
+/* =========================================
+   EMPTY
+========================================= */
+
+.empty-folder {
+  display: flex;
+
+  flex-direction: column;
+
+  justify-content: center;
+
+  align-items: center;
+
+  gap: 10px;
+
+  height: 180px;
+
+  color: #7d7d7d;
+
+  font-size: 14px;
+}
+
+/* =========================================
+   CONTEXT MENU
+========================================= */
+
+.context-menu {
+  position: fixed;
+
+  width: 220px;
+
+  background: #252526;
+
+  border: 1px solid #3e3e42;
+
+  border-radius: 10px;
+
+  overflow: hidden;
+
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.45);
+
+  z-index: 9999;
+}
+
+.context-item {
+  display: flex;
+
+  align-items: center;
+
+  gap: 12px;
+
+  padding: 12px 18px;
+
+  color: #d4d4d4;
+
+  font-size: 14px;
+
+  cursor: pointer;
+
+  transition: 0.2s;
+}
+
+.context-item:hover {
+  background: #094771;
+}
+
+.context-item.delete:hover {
+  background: #c42b1c;
+}
+
+.context-divider {
+  height: 1px;
+
+  background: #3c3c3c;
+}
+
+/* =========================================
+   RENAME
+========================================= */
+
+.rename-input {
+  width: 100%;
+
+  border: none;
+
+  outline: none;
+
+  background: #1e1e1e;
+
+  border: 1px solid #3794ff;
+
+  color: white;
+
+  padding: 6px 8px;
+
+  border-radius: 6px;
+
+  font-size: 14px;
+}
+
+/* =========================================
+   DELETE MODAL
+========================================= */
+
+.delete-modal {
+  width: 360px;
+
+  background: #252526;
+
+  border: 1px solid #3c3c3c;
+
+  border-radius: 14px;
+
+  padding: 26px;
+
+  color: white;
+
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+}
+
+.delete-modal h3 {
+  margin: 0 0 12px;
+}
+
+.delete-actions {
+  display: flex;
+
+  justify-content: flex-end;
+
+  gap: 12px;
+
+  margin-top: 24px;
+}
+
+.delete-btn {
+  border: none;
+
+  padding: 10px 20px;
+
+  border-radius: 8px;
+
+  cursor: pointer;
+
+  background: #d32f2f;
+
+  color: white;
+
+  font-weight: 600;
+
+  transition: 0.2s;
+}
+
+.delete-btn:hover {
+  background: #b71c1c;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 1200px) {
+  .explorer-title {
+    padding: 0 10px;
+  }
+
+  .file-name {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 900px) {
+  .context-menu {
+    width: 190px;
+  }
+
+  .explorer-file {
+    padding: 10px;
+  }
+}
+
+@media (max-width: 700px) {
+  .explorer {
+    height: 260px;
+  }
+}
+
+
+/* Workspace download controls */
+.download-all-btn {
+  min-width: 38px;
+  height: 30px;
+  padding: 0 7px;
+  border: 1px solid #4a4a4a;
+  border-radius: 6px;
+  background: transparent;
+  color: #cccccc;
+  font-size: 10px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.download-all-btn:hover,
+.file-download-btn:hover {
+  background: #37373d;
+  color: #ffffff;
+}
+
+.download-all-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.explorer-file .file-download-btn {
+  display: none;
+  flex: 0 0 26px;
+  width: 26px;
+  height: 26px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: #cccccc;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.explorer-file:hover .file-download-btn,
+.explorer-file.active .file-download-btn,
+.explorer-file:focus-within .file-download-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}

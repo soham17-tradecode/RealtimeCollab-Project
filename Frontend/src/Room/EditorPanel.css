@@ -1,0 +1,369 @@
+/* =========================================
+   EDITOR PANEL - CYBER PRO RESPONSIVE LAYOUT
+========================================= */
+
+.editor-layout {
+  flex: 1;
+  display: flex;
+  overflow: hidden;
+  background: #090d16;
+  min-width: 0;
+  position: relative;
+}
+
+/* =========================================
+   LEFT CODING MAIN COLUMN
+========================================= */
+
+.editor-left {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: #090d16;
+  overflow: hidden;
+}
+
+/* =========================================
+   TOP TAB BAR & ACTIONS
+========================================= */
+
+.editor-topbar {
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(15, 23, 42, 0.98);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 0 12px;
+  gap: 12px;
+  user-select: none;
+  flex-shrink: 0;
+}
+
+.editor-tabs {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  overflow-x: auto;
+  overflow-y: hidden;
+  height: 100%;
+  gap: 4px;
+}
+
+.editor-tabs::-webkit-scrollbar {
+  height: 3px;
+}
+
+.editor-tabs::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 4px;
+}
+
+.editor-tab {
+  height: 36px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 14px;
+  background: rgba(255, 255, 255, 0.03);
+  color: #94a3b8;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 8px 8px 0 0;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  white-space: nowrap;
+  font-size: 13px;
+  font-weight: 500;
+  position: relative;
+}
+
+.editor-tab:hover {
+  background: rgba(255, 255, 255, 0.07);
+  color: #f1f5f9;
+}
+
+.editor-tab.active {
+  background: #090d16;
+  color: #38bdf8;
+  border-color: rgba(56, 189, 248, 0.3);
+  border-bottom-color: #090d16;
+  box-shadow: 0 -2px 10px rgba(56, 189, 248, 0.1);
+}
+
+.editor-tab.active::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #38bdf8 0%, #6366f1 100%);
+  border-radius: 2px 2px 0 0;
+}
+
+.tab-icon {
+  font-size: 14px;
+}
+
+.tab-name {
+  max-width: 140px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tab-dirty-indicator {
+  color: #10b981;
+  font-size: 10px;
+  margin-left: 2px;
+}
+
+.close-tab {
+  width: 18px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  color: #64748b;
+  font-size: 11px;
+  transition: all 0.2s;
+  margin-left: 4px;
+}
+
+.close-tab:hover {
+  background: rgba(239, 68, 68, 0.2);
+  color: #ef4444;
+}
+
+/* =========================================
+   TOPBAR ACTIONS
+========================================= */
+
+.editor-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.action-btn {
+  height: 32px;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.05);
+  color: #cbd5e1;
+  transition: all 0.2s;
+}
+
+.action-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.save-btn {
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.2) 0%, rgba(99, 102, 241, 0.2) 100%);
+  border-color: rgba(56, 189, 248, 0.3);
+  color: #38bdf8;
+}
+
+.save-btn:hover {
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.35) 0%, rgba(99, 102, 241, 0.35) 100%);
+  color: #ffffff;
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.25);
+}
+
+.video-toggle-btn {
+  position: relative;
+  background: rgba(99, 102, 241, 0.15);
+  border-color: rgba(99, 102, 241, 0.3);
+  color: #a5b4fc;
+}
+
+.video-toggle-btn.active {
+  background: rgba(99, 102, 241, 0.35);
+  color: #ffffff;
+  border-color: #6366f1;
+  box-shadow: 0 0 14px rgba(99, 102, 241, 0.4);
+}
+
+.video-glow-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #10b981;
+  box-shadow: 0 0 8px #10b981;
+}
+
+.toggle-panel-btn {
+  padding: 0 10px;
+}
+
+/* =========================================
+   MONACO EDITOR BODY
+========================================= */
+
+.editor-body {
+  flex: 1;
+  overflow: hidden;
+  min-height: 0;
+  position: relative;
+}
+
+/* EMPTY STATE */
+.editor-empty-state {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.empty-state-card {
+  max-width: 480px;
+  background: rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  padding: 36px 30px;
+  text-align: center;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
+}
+
+.empty-icon-glow {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: rgba(56, 189, 248, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  margin: 0 auto 18px;
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  box-shadow: 0 0 24px rgba(56, 189, 248, 0.2);
+}
+
+.empty-state-card h2 {
+  font-size: 22px;
+  font-weight: 700;
+  color: #f8fafc;
+  margin-bottom: 10px;
+}
+
+.empty-state-card p {
+  color: #94a3b8;
+  font-size: 14px;
+  line-height: 1.6;
+  margin-bottom: 24px;
+}
+
+.empty-shortcuts {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  text-align: left;
+  background: rgba(0, 0, 0, 0.3);
+  padding: 14px 18px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.shortcut-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #cbd5e1;
+  font-size: 13px;
+}
+
+.shortcut-item kbd {
+  background: #1e293b;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 11px;
+  color: #38bdf8;
+  font-family: monospace;
+}
+
+.shortcut-item span {
+  margin-left: auto;
+  color: #64748b;
+  font-size: 12px;
+}
+
+/* =========================================
+   RIGHT COLLABORATORS PANEL
+========================================= */
+
+.editor-right {
+  width: 280px;
+  min-width: 280px;
+  display: flex;
+  flex-direction: column;
+  background: #0d121f;
+  border-left: 1px solid rgba(255, 255, 255, 0.08);
+  transition: all 0.3s ease;
+  flex-shrink: 0;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN BREAKPOINTS
+========================================= */
+
+/* Tablets / Medium screens */
+@media (max-width: 1024px) {
+  .editor-right {
+    width: 230px;
+    min-width: 230px;
+  }
+  .btn-text {
+    display: none;
+  }
+}
+
+/* Mobile screens */
+@media (max-width: 768px) {
+  .editor-layout {
+    flex-direction: column;
+    padding-bottom: 58px; /* space for mobile bottom bar */
+  }
+
+  .editor-topbar {
+    height: 44px;
+    padding: 0 8px;
+  }
+
+  .editor-tab {
+    padding: 0 10px;
+    font-size: 12px;
+  }
+
+  .tab-name {
+    max-width: 90px;
+  }
+
+  .action-btn {
+    height: 30px;
+    padding: 0 8px;
+  }
+
+  .editor-right {
+    width: 100%;
+    min-width: 100%;
+    height: 240px;
+    border-left: none;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+  }
+}

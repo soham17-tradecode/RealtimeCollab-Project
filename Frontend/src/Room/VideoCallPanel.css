@@ -1,0 +1,309 @@
+/* =========================================
+   VIDEO CALL PANEL - MODERN GLASSMORPHIC THEME
+========================================= */
+
+.video-call-container {
+  display: flex;
+  flex-direction: column;
+  background: rgba(15, 23, 42, 0.95);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(99, 102, 241, 0.15);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 50;
+}
+
+/* Docked mode (In sidebar / tool space) */
+.video-call-container.docked {
+  width: 100%;
+  max-width: 380px;
+  height: 380px;
+  margin: 12px;
+}
+
+/* Picture in Picture Floating mode */
+.video-call-container.pip {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  width: 320px;
+  height: 240px;
+}
+
+/* Fullscreen Grid mode */
+.video-call-container.grid {
+  position: fixed;
+  top: 60px;
+  left: 70px;
+  right: 20px;
+  bottom: 20px;
+  max-width: none;
+  height: auto;
+}
+
+/* HEADER */
+.video-call-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  background: rgba(30, 41, 59, 0.7);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.video-call-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #f8fafc;
+}
+
+.live-pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #10b981;
+  box-shadow: 0 0 10px #10b981;
+  animation: pulseLive 2s infinite;
+}
+
+@keyframes pulseLive {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(1.2); }
+}
+
+.participant-badge {
+  font-size: 11px;
+  background: rgba(99, 102, 241, 0.25);
+  color: #818cf8;
+  padding: 2px 7px;
+  border-radius: 10px;
+  border: 1px solid rgba(99, 102, 241, 0.4);
+}
+
+.video-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.view-mode-btn,
+.video-close-btn {
+  background: transparent;
+  border: none;
+  color: #94a3b8;
+  padding: 4px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 12px;
+  transition: all 0.2s;
+}
+
+.view-mode-btn:hover,
+.video-close-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+
+/* VIDEO STREAMS GRID */
+.video-streams-grid {
+  flex: 1;
+  display: grid;
+  gap: 10px;
+  padding: 10px;
+  overflow-y: auto;
+  background: #090d16;
+}
+
+.video-streams-grid.total-1 {
+  grid-template-columns: 1fr;
+}
+
+.video-streams-grid.total-2 {
+  grid-template-columns: 1fr 1fr;
+}
+
+.video-streams-grid.total-3,
+.video-streams-grid.total-4 {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+/* VIDEO CARD */
+.video-card {
+  position: relative;
+  background: #1e293b;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  aspect-ratio: 16 / 9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.video-card.local {
+  border-color: rgba(99, 102, 241, 0.4);
+}
+
+.video-element {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scaleX(-1); /* mirror local video */
+}
+
+.video-card.remote .video-element {
+  transform: none;
+}
+
+.video-card-overlay {
+  position: absolute;
+  bottom: 8px;
+  left: 8px;
+  right: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.user-name-tag {
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(8px);
+  color: #f1f5f9;
+  font-size: 11px;
+  font-weight: 500;
+  padding: 3px 8px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.overlay-status-icons {
+  display: flex;
+  gap: 4px;
+}
+
+.status-icon {
+  background: rgba(0, 0, 0, 0.65);
+  font-size: 11px;
+  padding: 3px 6px;
+  border-radius: 6px;
+}
+
+/* CONTROLS BAR */
+.video-controls-bar {
+  padding: 10px 14px;
+  background: rgba(15, 23, 42, 0.9);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.join-call-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: white;
+  border: none;
+  padding: 8px 18px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35);
+  transition: all 0.2s;
+}
+
+.join-call-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(16, 185, 129, 0.5);
+}
+
+.active-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.control-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.control-btn.btn-secondary {
+  background: rgba(255, 255, 255, 0.1);
+  color: #e2e8f0;
+}
+
+.control-btn.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: scale(1.05);
+}
+
+.control-btn.btn-danger {
+  background: #ef4444;
+  color: white;
+  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.35);
+}
+
+.control-btn.btn-active {
+  background: #6366f1;
+  color: white;
+  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.4);
+}
+
+.control-btn.btn-leave {
+  width: auto;
+  border-radius: 20px;
+  padding: 0 16px;
+  background: #dc2626;
+  color: white;
+  font-size: 13px;
+  font-weight: 600;
+  display: flex;
+  gap: 6px;
+  box-shadow: 0 4px 14px rgba(220, 38, 38, 0.35);
+}
+
+.control-btn.btn-leave:hover {
+  background: #b91c1c;
+  transform: scale(1.02);
+}
+
+/* RESPONSIVE DESIGN FOR VIDEO */
+@media (max-width: 768px) {
+  .video-call-container.docked {
+    max-width: 100%;
+    margin: 8px;
+    height: 240px;
+  }
+  .video-call-container.pip {
+    bottom: 70px;
+    right: 12px;
+    width: 200px;
+    height: 150px;
+  }
+  .video-call-container.grid {
+    left: 8px;
+    right: 8px;
+    top: 50px;
+    bottom: 60px;
+  }
+  .video-streams-grid.total-2 {
+    grid-template-columns: 1fr;
+  }
+}
